@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium NFC and Digital Business Cards for modern professionals.">
+    <title>NexCard | The Future of Networking</title>
+    
+    <!-- Performance: Preconnect to Image Origin -->
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. DESIGN SYSTEM & VARIABLES
+           ========================================= */
+        :root {
+            /* Palette: Dark Luxury / Tech */
+            --bg-body: #0B0F19;
+            --bg-card: #151B2B;
+            --bg-card-hover: #1E2538;
+            
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --text-accent: #64748B;
+            
+            --primary: #3B82F6; /* Electric Blue */
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --accent: #10B981; /* Success Green */
+            
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(21, 27, 43, 0.7);
+            
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            
+            --font-main: 'Inter', sans-serif;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html { scroll-behavior: smooth; font-size: 16px; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img { max-width: 100%; display: block; object-fit: cover; }
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        button { font-family: inherit; border: none; background: none; cursor: pointer; }
+        ul { list-style: none; }
+
+        /* Utility */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .grid { display: grid; }
+        .text-center { text-align: center; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        p { color: var(--text-muted); font-size: 1.125rem; margin-bottom: 1.5rem; }
+        .lead { font-size: 1.25rem; color: var(--text-accent); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 1rem 2rem; border-radius: 50px; font-weight: 600;
+            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+            font-size: 1rem;
+        }
+        .btn:active { transform: scale(0.98); }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: white;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+        /* Layout Sections */
+        .section { padding: 6rem 0; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; height: 80px;
+            background: var(--glass); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border); z-index: 100;
+        }
+        .nav-content { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-link { font-weight: 500; font-size: 0.95rem; color: var(--text-muted); }
+        .nav-link:hover { color: var(--text-main); }
+        
+        .mobile-toggle { display: none; flex-direction: column; gap: 6px; }
+        .bar { width: 24px; height: 2px; background: white; transition: 0.3s; }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed; top: 80px; left: 0; right: 0; bottom: 0;
+            background: var(--bg-body); z-index: 99;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 2rem; transform: translateX(100%); transition: 0.3s var(--ease);
+        }
+        .mobile-nav.open { transform: translateX(0); }
+
+        /* Hero */
+        .hero { 
+            padding-top: 10rem; padding-bottom: 4rem; 
+            display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;
+        }
+        @media(min-width: 992px) { .hero { grid-template-columns: 1fr 1fr; } }
+
+        .hero-visual { position: relative; }
+        .hero-img-wrapper {
+            position: relative; border-radius: var(--radius-lg); overflow: hidden;
+            aspect-ratio: 4/3; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+            background: #1E2538; /* Placeholder color before load */
+        }
+        .hero-img-wrapper::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(11,15,25,0.4), transparent);
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+        }
+        .feature-card {
+            background: var(--bg-card); padding: 2rem; border-radius: var(--radius-md);
+            border: 1px solid var(--border); transition: 0.3s;
+        }
+        .feature-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .icon-box {
+            width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1);
+            color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.5rem;
+        }
+
+        /* Product Showcase (Visual Proof) */
+        .showcase-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+        }
+        .showcase-item {
+            position: relative; border-radius: var(--radius-md); overflow: hidden;
+            aspect-ratio: 1/1; group;
+            cursor: pointer;
+        }
+        .showcase-item img {
+            width: 100%; height: 100%; transition: transform 0.6s var(--ease);
+        }
+        .showcase-overlay {
+            position: absolute; inset: 0;
+            background: rgba(11, 15, 25, 0.8);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s var(--ease);
+        }
+        .showcase-item:hover img { transform: scale(1.05); }
+        .showcase-item:hover .showcase-overlay { opacity: 1; }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+            align-items: start;
+        }
+        .price-card {
+            background: var(--bg-card); padding: 2.5rem; border-radius: var(--radius-lg);
+            border: 1px solid var(--border); position: relative;
+        }
+        .price-card.featured {
+            border-color: var(--primary); background: linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, var(--bg-card) 100%);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+        }
+        .price { font-size: 3rem; font-weight: 700; margin: 1rem 0; }
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .check-list li { margin-bottom: 1rem; display: flex; gap: 0.75rem; color: var(--text-muted); }
+        
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 4rem 0; margin-top: 4rem; }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem;
+        }
+        .footer-link { display: block; margin-bottom: 0.75rem; color: var(--text-muted); }
+        .footer-link:hover { color: var(--primary); }
+
+        /* Responsive Nav */
+        @media(max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero { padding-top: 8rem; text-align: center; }
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed; bottom: 20px; right: 20px;
+            background: var(--bg-card); border: 1px solid var(--primary);
+            color: white; padding: 1rem 1.5rem; border-radius: var(--radius-sm);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateY(150%); transition: 0.4s var(--ease); z-index: 200;
+        }
+        #toast.show { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span data-config="brandName">NexCard</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#showcase" class="nav-link">Showcase</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Get Started</a>
+            </div>
+            <button class="mobile-toggle" aria-label="Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#showcase" class="nav-link">Showcase</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#contact" class="btn btn-primary">Order Now</a>
+    </div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="container hero">
+            <div class="hero-content">
+                <div style="display: inline-block; padding: 0.5rem 1rem; background: rgba(16, 185, 129, 0.1); color: var(--accent); border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;">
+                    🚀 New: Metal Edition Available
+                </div>
+                <h1 data-config="headline">The Last Business Card <br>You'll Ever Need.</h1>
+                <p data-config="subheadline">One tap. Instant connection. Premium NFC cards that sync with your digital profile.</p>
+                <div class="flex" style="gap: 1rem; flex-wrap: wrap; justify-content: inherit;">
+                    <a href="#pricing" class="btn btn-primary" data-config="ctaPrimary">Create Your Card</a>
+                    <a href="#showcase" class="btn btn-secondary" data-config="ctaSecondary">View Gallery</a>
+                </div>
+                <div style="margin-top: 2rem; display: flex; align-items: center; gap: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <div style="display: flex;">
+                        <!-- Using avatars from config -->
+                        <img data-img-key="avatar1" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--bg-body);">
+                        <img data-img-key="avatar2" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--bg-body); margin-left: -10px;">
+                        <img data-img-key="avatar3" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--bg-body); margin-left: -10px;">
+                    </div>
+                    <span>Trusted by 10,000+ pros</span>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-img-wrapper">
+                    <!-- Hero Image Injected by JS -->
+                    <img data-img-key="hero" alt="Premium Business Card Mockup" style="width: 100%; height: 100%;">
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST -->
+        <section class="container text-center" style="padding-bottom: 4rem; opacity: 0.5;">
+            <p style="font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem;">Powering networking at</p>
+            <div class="flex justify-center" style="gap: 3rem; flex-wrap: wrap; font-weight: 700; font-size: 1.2rem;">
+                <span>Stripe</span>
+                <span>Notion</span>
+                <span>Vercel</span>
+                <span>Loom</span>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="section" style="background: rgba(255,255,255,0.02);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h2>Engineered for Impact</h2>
+                    <p>Stop handing out paper that ends up in the trash.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon-box">📡</div>
+                        <h3>NFC Technology</h3>
+                        <p style="font-size: 0.95rem;">Embedded chip works instantly. No app required for the receiver. Just tap and connect.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">📱</div>
+                        <h3>Digital Profile</h3>
+                        <p style="font-size: 0.95rem;">Update your contact info, social links, and portfolio in real-time from your dashboard.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">✨</div>
+                        <h3>Premium Finish</h3>
+                        <p style="font-size: 0.95rem;">Matte, Glossy, or Metal. Made from sustainable materials with a luxury feel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOWCASE / GALLERY -->
+        <section id="showcase" class="section container">
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2>See It In Action</h2>
+                <p>Real cards designed by real professionals.</p>
+            </div>
+            <div class="showcase-grid">
+                <!-- Gallery Items Injected via JS -->
+                <div class="showcase-item">
+                    <img data-img-key="gal1" loading="lazy" alt="Minimalist Design">
+                    <div class="showcase-overlay">
+                        <h4>Minimalist Pro</h4>
+                        <button class="btn btn-secondary" style="margin-top: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem;">Preview</button>
+                    </div>
+                </div>
+                <div class="showcase-item">
+                    <img data-img-key="gal2" loading="lazy" alt="Corporate Design">
+                    <div class="showcase-overlay">
+                        <h4>Corporate Gold</h4>
+                        <button class="btn btn-secondary" style="margin-top: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem;">Preview</button>
+                    </div>
+                </div>
+                <div class="showcase-item">
+                    <img data-img-key="gal3" loading="lazy" alt="Creative Design">
+                    <div class="showcase-overlay">
+                        <h4>Creative Studio</h4>
+                        <button class="btn btn-secondary" style="margin-top: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem;">Preview</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing" class="section" style="background: rgba(255,255,255,0.02);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h2>Simple Pricing</h2>
+                    <p>One card. Infinite possibilities.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>Starter</h3>
+                        <div class="price" data-config="price1">$39</div>
+                        <p style="font-size: 0.9rem;">Perfect for individuals.</p>
+                        <ul class="check-list">
+                            <li><span>✓</span> 1 Physical Card</li>
+                            <li><span>✓</span> Digital Profile</li>
+                            <li><span>✓</span> Standard Shipping</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 2rem;" onclick="selectPlan('Starter')">Select Starter</button>
+                    </div>
+                    
+                    <div class="price-card featured">
+                        <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">POPULAR</div>
+                        <h3>Professional</h3>
+                        <div class="price" data-config="price2">$89</div>
+                        <p style="font-size: 0.9rem;">For teams and freelancers.</p>
+                        <ul class="check-list">
+                            <li><span>✓</span> 3 Physical Cards</li>
+                            <li><span>✓</span> Premium Matte Finish</li>
+                            <li><span>✓</span> Analytics Dashboard</li>
+                            <li><span>✓</span> Priority Support</li>
+                        </ul>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="selectPlan('Professional')">Select Pro</button>
+                    </div>
+                    
+                    <div class="price-card">
+                        <h3>Business</h3>
+                        <div class="price" data-config="price3">$199</div>
+                        <p style="font-size: 0.9rem;">Bulk orders for companies.</p>
+                        <ul class="check-list">
+                            <li><span>✓</span> 10 Physical Cards</li>
+                            <li><span>✓</span> Custom Branding</li>
+                            <li><span>✓</span> Metal Cards Option</li>
+                            <li><span>✓</span> API Access</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 2rem;" onclick="selectPlan('Business')">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section container">
+            <div style="max-width: 600px; margin: 0 auto; background: var(--bg-card); padding: 3rem; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                <h2 class="text-center">Get Your Cards</h2>
+                <p class="text-center">Fill out the form below to start your order.</p>
+                <form id="orderForm" onsubmit="handleForm(event)">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Full Name</label>
+                        <input type="text" required style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: white; border-radius: 8px;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Email Address</label>
+                        <input type="email" required style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: white; border-radius: 8px;">
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Plan</label>
+                        <select id="planSelect" style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border); color: white; border-radius: 8px;">
+                            <option value="Starter">Starter ($39)</option>
+                            <option value="Professional" selected>Professional ($89)</option>
+                            <option value="Business">Business ($199)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Order</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        <span>NexCard</span>
+                    </div>
+                    <p style="font-size: 0.9rem;">The standard for modern networking.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Product</h4>
+                    <a href="#" class="footer-link">Features</a>
+                    <a href="#" class="footer-link">Templates</a>
+                    <a href="#" class="footer-link">Pricing</a>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Company</h4>
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.5rem;">Legal</h4>
+                    <a href="#" class="footer-link">Privacy</a>
+                    <a href="#" class="footer-link">Terms</a>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 3rem; font-size: 0.85rem; color: var(--text-muted);">
+                &copy; <span id="year"></span> NexCard Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast">🎉 Order request received! Welcome to NexCard.</div>
+
+    <script>
+        /* =========================================
+           1. CLIENT CONFIGURATION SYSTEM
+           ========================================= */
+        const CONFIG = {
+            brandName: "NexCard",
+            headline: "The Last Business Card You'll Ever Need.",
+            subheadline: "One tap. Instant connection. Premium NFC cards that sync with your digital profile.",
+            ctaPrimary: "Create Your Card",
+            ctaSecondary: "View Gallery",
+            
+            // Text Pricing (Can be overridden dynamically if needed)
+            price1: "$39",
+            price2: "$89",
+            price3: "$199",
+
+            // =========================================
+            // CENTRAL IMAGE MANAGEMENT
+            // This is where the client replaces images.
+            // IDs are specific Unsplash IDs to ensure "Real" look.
+            // =========================================
+            images: {
+                // CRITICAL HERO: Must be high quality, preloaded
+                hero: {
+                    // Product shot: Premium card on dark desk
+                    src: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?q=80&w=1600&auto=format&fit=crop",
+                    alt: "Premium NFC Business Card on dark surface",
+                    preload: true, // Injects <link rel="preload"> in head
+                    width: 1600,
+                    height: 1200
+                },
+                
+                // GALLERY: Specific Business Card/Office shots
+                gal1: {
+                    // Minimalist design
+                    src: "https://images.unsplash.com/photo-1572025442646-866d16c84a54?q=80&w=800&auto=format&fit=crop",
+                    alt: "Minimalist Business Card Design"
+                },
+                gal2: {
+                    // Office environment
+                    src: "https://images.unsplash.com/photo-1582744159940-b300356d5617?q=80&w=800&auto=format&fit=crop",
+                    alt: "Professional Business Cards"
+                },
+                gal3: {
+                    // Handshake/Networking
+                    src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800&auto=format&fit=crop",
+                    alt: "Networking Moment"
+                },
+
+                // AVATARS: Realistic headshots
+                avatar1: {
+                    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop",
+                    alt: "User 1"
+                },
+                avatar2: {
+                    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop",
+                    alt: "User 2"
+                },
+                avatar3: {
+                    src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop",
+                    alt: "User 3"
+                }
+            }
+        };
+
+        /* =========================================
+           2. IMAGE MANAGER LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Preload Critical Hero Image (LCP Optimization)
+            const heroConfig = CONFIG.images.hero;
+            if (heroConfig && heroConfig.preload) {
+                const link = document.createElement('link');
+                link.rel = 'preload';
+                link.as = 'image';
+                link.href = heroConfig.src;
+                document.head.appendChild(link);
+            }
+
+            // 2. Inject Images into DOM
+            const imgElements = document.querySelectorAll('[data-img-key]');
+            
+            imgElements.forEach(img => {
+                const key = img.getAttribute('data-img-key');
+                const config = CONFIG.images[key];
+                
+                if (config) {
+                    img.src = config.src;
+                    img.alt = config.alt || '';
+                    
+                    // If dimensions are known, set them to prevent layout shift (CLS)
+                    if (config.width) img.setAttribute('width', config.width); // Note: CSS handles visual size, this helps browser calc
+                    if (config.height) img.setAttribute('height', config.height);
+                    
+                    // Fallback/Error handling
+                    img.onerror = function() {
+                        this.style.display = 'none'; // Hide broken image
+                        // Could insert placeholder text here
+                    };
+                }
+            });
+
+            // 3. Inject Text Config
+            const textElements = document.querySelectorAll('[data-config]');
+            textElements.forEach(el => {
+                const key = el.getAttribute('data-config');
+                if (CONFIG[key]) el.textContent = CONFIG[key];
+            });
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            /* =========================================
+               3. UI INTERACTIONS
+               ========================================= */
+            
+            // Mobile Menu
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const bars = document.querySelectorAll('.bar');
+            let isMenuOpen = false;
+
+            mobileToggle.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                mobileNav.classList.toggle('open');
+                
+                // Animate Hamburger
+                if (isMenuOpen) {
+                    bars[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
+                    bars[1].style.opacity = '0';
+                    bars[2].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+                } else {
+                    bars[0].style.transform = 'none';
+                    bars[1].style.opacity = '1';
+                    bars[2].style.transform = 'none';
+                }
+            });
+
+            // Close menu when clicking a link
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    isMenuOpen = false;
+                    mobileNav.classList.remove('open');
+                    bars.forEach(bar => bar.style.transform = 'none');
+                    bars[1].style.opacity = '1';
+                });
+            });
+
+            // Form Handling
+            window.handleForm = (e) => {
+                e.preventDefault();
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // Simulate submission
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    e.target.reset();
+                }, 3000);
+            };
+
+            // Pricing Selection Logic
+            window.selectPlan = (planName) => {
+                const select = document.getElementById('planSelect');
+                select.value = planName;
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            };
+        });
+    </script>
+</body>
+</html>
